@@ -32,7 +32,7 @@ forumaker-friendship:
 
     pending_modal:
       text: "Этот пользователь уже предложил вам стать друзьями"
-      accept_btn: "Добавить в друзья"
+      accept_btn: "Добавить"
       decline_btn: "Отклонить"
 
     cancel_request_modal:

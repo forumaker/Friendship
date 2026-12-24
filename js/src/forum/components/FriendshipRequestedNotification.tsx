@@ -16,7 +16,7 @@ export default class FriendshipRequestedNotification extends Notification {
 
     const data = (this.attrs.notification.content() || {}) as Record<string, any>;
 
-    return app.route('user.friendship', { username: app.session.user.username(), requestId: data.requestId });
+    return app.route('user.friendship', { username: app.session.user.slug(), requestId: data.requestId });
   }
 
   content(): Mithril.Children {

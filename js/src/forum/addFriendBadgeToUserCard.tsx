@@ -19,7 +19,7 @@ export default function addFriendBadgeToUserCard(): void {
 
     items.add(
       'friendCount',
-      <Link href={app.route('user.friendship', { username: user.username() })} className="FriendshipBadge">
+      <Link href={app.route('user.friendship', { username: user.slug() })} className="FriendshipBadge">
         <i className={icon} style={{ color }} />
         <span className="FriendshipBadge-count">{count}</span>
       </Link>,

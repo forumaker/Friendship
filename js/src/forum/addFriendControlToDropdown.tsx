@@ -20,7 +20,7 @@ export default function addFriendControlToDropdown(): void {
         <Button icon="fas fa-user-minus" onclick={() => showFriendActionModal(user)}>
           {app.translator.trans('forumaker-friendship.forum.dropdown.remove_friend_btn')}
         </Button>,
-        45
+        75
       );
 
       return;
@@ -35,7 +35,7 @@ export default function addFriendControlToDropdown(): void {
           hasPendingOutgoing ? 'forumaker-friendship.forum.dropdown.cancel_request_btn' : 'forumaker-friendship.forum.dropdown.add_friend_btn'
         )}
       </Button>,
-      45
+      75
     );
   });
 }

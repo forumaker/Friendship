@@ -19,7 +19,7 @@ export default function addFriendsTab(): void {
 
     items.add(
       'friendship',
-      <LinkButton href={app.route('user.friendship', { username: user.username() })} icon="fas fa-user-friends">
+      <LinkButton href={app.route('user.friendship', { username: user.slug() })} icon="fas fa-user-friends">
         {app.translator.trans('forumaker-friendship.forum.user.friends_tab')}{' '}
         {typeof count === 'number' && <span className="Button-badge">{count}</span>}
       </LinkButton>,

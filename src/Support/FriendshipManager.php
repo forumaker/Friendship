@@ -9,7 +9,9 @@ use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\User\User;
+use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Database\UniqueConstraintViolationException;
+use forumaker\Friendship\Event\FriendshipAccepted;
 use forumaker\Friendship\Friendship;
 use forumaker\Friendship\FriendshipEvent;
 use forumaker\Friendship\FriendshipRequest;
@@ -32,6 +34,7 @@ class FriendshipManager
     public function __construct(
         protected NotificationSyncer $notifications,
         protected TranslatorInterface $translator,
+        protected Dispatcher $events,
     ) {
     }
 
@@ -137,6 +140,7 @@ class FriendshipManager
             $request->delete();
 
             $this->logEvent($actor, $sender, $recipient, FriendshipEvent::ACTION_ACCEPTED);
+            $request->getConnection()->afterCommit(fn () => $this->events->dispatch(new FriendshipAccepted($sender, $recipient)));
 
             return true;
         });

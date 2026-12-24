@@ -29,7 +29,7 @@ export default function addFriendBadgeToPost(): void {
     items.add(
       'friendCount',
       <Link
-        href={app.route('user.friendship', { username: user.username() })}
+        href={app.route('user.friendship', { username: user.slug() })}
         className="Badge FriendshipPostBadge"
         style={{ background: bgColor, color: getContrastColor(bgColor) }}
       >
